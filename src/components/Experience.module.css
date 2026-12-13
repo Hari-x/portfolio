@@ -1,0 +1,418 @@
+/* =====================================================================
+   EXPERIENCE SECTION - CLEAN ACCORDION TIMELINE
+   Pixel-aligned with minimal, editorial aesthetic
+   ===================================================================== */
+
+.section {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  width: 100%;
+}
+
+.headerRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sectionLabel {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #737373;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .sectionLabel {
+    font-size: 11px;
+  }
+}
+
+.heading {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary, #18181b);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.sectionTitle {
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.experienceList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-top: none;
+  padding-left: 20px;
+}
+
+/* Hairline 1px vertical timeline rail along the left edge */
+.experienceList::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+  left: 3.5px;
+  width: 1px;
+  background-color: var(--border-hairline, #E5E0D5);
+}
+
+/* Individual Experience Row */
+.experienceItem {
+  position: relative;
+  border-bottom: 1px solid var(--border-hairline, #E5E0D5);
+}
+
+.experienceItem:last-child {
+  border-bottom: none;
+}
+
+/* 5px x 5px Square Voxel Nodes on the timeline rail */
+.timelineVoxelNode {
+  position: absolute;
+  left: -18.5px;
+  top: 29px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  box-sizing: border-box;
+  z-index: 2;
+  transform: scale(1);
+  transition: background-color 150ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1)),
+    border-color 150ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1)),
+    transform 150ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.timelineVoxelNodeActive {
+  background-color: #2D5A3C;
+  border: 1px solid #2D5A3C;
+}
+
+.timelineVoxelNodeHollow {
+  background-color: #D4D4D4;
+  border: 1px solid #D4D4D4;
+}
+
+.voxelDot3 {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  background-color: #D4D4D4;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.timelineVoxelNodeOpenPop {
+  transform: scale(1.15);
+}
+
+/* Trigger Button */
+.rowTrigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 4px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+}
+
+.rowTrigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* Main Content Column */
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Title & Badge Row */
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.titleLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+
+.titleSeparator {
+  color: #9CA3AF;
+  font-size: 14px;
+}
+
+.roleTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.companyLink {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-secondary, #57534E);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong, #D2CBBF);
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.companyLink:hover {
+  color: var(--text-primary);
+  text-decoration-color: var(--text-primary);
+}
+
+.periodBadge {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-surface, #F3F0E8);
+  border: 1px solid var(--border-hairline, #E5E0D5);
+  color: var(--ink-muted, #8C857B);
+  font-family: var(--font-family-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Short Description Line */
+.shortDescription {
+  font-size: 14.5px;
+  color: var(--ink-secondary, #57534E);
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Chevron Column */
+.chevronCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  color: var(--ink-muted, #8C857B);
+}
+
+.chevronIcon {
+  width: 18px;
+  height: 18px;
+  transition: transform 160ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Pure CSS Grid-Row Accordion Glide (0fr -> 1fr over 220ms --ease-reveal) */
+.accordionGridWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 220ms var(--ease-reveal, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 200ms var(--ease-reveal, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.accordionGridOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordionClipInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.expandedInner {
+  padding-left: 4px;
+  padding-right: 28px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metaInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary, #57534E);
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.metaIcon {
+  color: var(--ink-muted, #8C857B);
+  flex-shrink: 0;
+}
+
+.metaDot {
+  opacity: 0.45;
+  font-size: 11px;
+}
+
+.highlightsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink-secondary, #57534E);
+  line-height: 1.55;
+}
+
+.bulletDash {
+  color: var(--ink-muted, #8C857B);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Skills Tags in Expanded State */
+.skillsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.skillPill {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary, #57534E);
+  background: var(--bg-surface, #F3F0E8);
+  border: 1px solid var(--border-hairline, #E5E0D5);
+  padding: 2.5px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.01em;
+}
+
+/* External Link in Expanded State */
+.visitLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  margin-top: 4px;
+  width: fit-content;
+  transition: color var(--transition-fast);
+}
+
+.visitLink:hover {
+  color: var(--accent);
+}
+
+.arrowIcon {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--transition-fast);
+}
+
+.visitLink:hover .arrowIcon {
+  transform: translate(2px, -2px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .rowTrigger {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .titleRow {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .titleLeft {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .titleSeparator {
+    display: none;
+  }
+
+  .roleTitle {
+    font-size: 14.5px;
+  }
+
+  .companyLink {
+    font-size: 14px;
+  }
+
+  .periodBadge {
+    margin-left: 0;
+    margin-top: 2px;
+  }
+
+  .shortDescription {
+    font-size: 13.5px;
+    margin-top: 2px;
+  }
+
+  .expandedInner {
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 20px;
+  }
+}

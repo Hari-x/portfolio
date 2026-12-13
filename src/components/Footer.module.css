@@ -1,0 +1,88 @@
+.footer {
+  width: 100%;
+  padding: 0 1.5rem;
+  background-color: var(--bg-primary);
+}
+
+.footerContainer {
+  position: relative;
+  max-width: 664px;
+  margin: 0 auto;
+  padding: 1.75rem 32px 2.75rem;
+  border-left: 1px solid var(--border-hairline, #E5E0D5);
+  border-right: 1px solid var(--border-hairline, #E5E0D5);
+  border-top: 1px solid var(--border-hairline, #E5E0D5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.voxelMarkerLeft,
+.voxelMarkerRight {
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background-color: var(--border-strong, #D2CBBF);
+}
+
+.voxelMarkerLeft {
+  left: -3px;
+}
+
+.voxelMarkerRight {
+  right: -3px;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 0 1rem;
+  }
+
+  .footerContainer {
+    padding: 1.5rem 20px 2.25rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .footerContainer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.copyright {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink-secondary, #57534E);
+  letter-spacing: 0.01em;
+}
+
+.craftSignature {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-secondary, #57534E);
+  letter-spacing: 0.025em;
+  line-height: 1.5;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.craftHighlight {
+  color: var(--ink-secondary, #57534E);
+  font-weight: 450;
+  cursor: default;
+  transition: color 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.craftHighlight:hover {
+  color: var(--ink-primary, #1C1C1E);
+}
+
+.interpunct {
+  color: var(--border-strong, #D2CBBF);
+  padding: 0 2px;
+}

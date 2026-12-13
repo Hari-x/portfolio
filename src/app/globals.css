@@ -1,0 +1,700 @@
+/* =====================================================================
+   PORTFOLIO DESIGN SYSTEM & GLOBAL STYLES
+   Minimal, Editorial, Design-Focused UI/UX Identity
+   ===================================================================== */
+
+:root {
+  /* Neutral Architectural Studio Color Tokens — Light Mode */
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F2F1ED;
+  --bg-surface-hover: #E6E5E0;
+  --border-hairline: #E6E5E0;
+  --border-strong: #D1D0CA;
+  --ink-primary: #171717;
+  --ink-secondary: #525252;
+  --ink-muted: #737373;
+  --rail-line: #E6E5E0;
+  --grid-line: rgba(23, 23, 23, 0.07);
+  --grid-fill: rgba(23, 23, 23, 0.02);
+
+  /* Semantic Status Indicators (isolated to micro-indicators) */
+  --voxel-forest: #2D5A3C;
+  --voxel-moss: #6B9B37;
+  --voxel-cream: #F2F1ED;
+
+  /* Color Palette Aliases */
+  --bg-primary: var(--bg-canvas);
+  --bg-subtle: var(--bg-surface);
+  --bg-elevated: var(--bg-canvas);
+  --bg-dark: #141414;
+
+  --text-primary: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
+  --text-inverse: #FAF9F6;
+
+  --border-subtle: var(--border-hairline);
+  --border-focus: var(--ink-primary);
+
+  /* Neutral Architectural Accent */
+  --accent: #171717;
+  --accent-hover: #262626;
+  --accent-subtle: #F2F1ED;
+  --accent-border: #D1D0CA;
+
+  /* Secondary Accent */
+  --accent-slate: #262626;
+  --accent-slate-subtle: #F2F1ED;
+
+  /* Typography Scale */
+  --font-family-sans: var(--font-geist), 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: var(--font-geist), 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --font-size-display: clamp(2.75rem, 5.5vw, 4.75rem);
+  --font-size-h1: clamp(2.25rem, 4vw, 3.5rem);
+  --font-size-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --font-size-h3: clamp(1.25rem, 2vw, 1.625rem);
+  --font-size-body: 14px;
+  --font-size-small: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  --line-height-display: 1.08;
+  --line-height-heading: 1.2;
+  --line-height-body: 1.65;
+  --line-height-tight: 1.35;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-eyebrow: 0.12em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  /* 4px */
+  --space-2: 0.5rem;
+  /* 8px */
+  --space-3: 0.75rem;
+  /* 12px */
+  --space-4: 1rem;
+  /* 16px */
+  --space-5: 1.25rem;
+  /* 20px */
+  --space-6: 1.5rem;
+  /* 24px */
+  --space-8: 2rem;
+  /* 32px */
+  --space-10: 2.5rem;
+  /* 40px */
+  --space-12: 3rem;
+  /* 48px */
+  --space-16: 4rem;
+  /* 64px */
+  --space-20: 5rem;
+  /* 80px */
+  --space-24: 6rem;
+  /* 96px */
+  --space-32: 8rem;
+  /* 128px */
+
+  /* Layout */
+  --container-max-width: 1240px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Shadows - Minimal & Architectural */
+  --shadow-subtle: 0 1px 3px rgba(20, 20, 19, 0.04), 0 6px 16px rgba(20, 20, 19, 0.03);
+  --shadow-card: 0 2px 8px rgba(20, 20, 19, 0.04), 0 16px 36px rgba(20, 20, 19, 0.06);
+  --shadow-hover: 0 8px 24px rgba(20, 20, 19, 0.08), 0 28px 56px rgba(20, 20, 19, 0.09);
+
+  /* Transitions & Voxel Micro-Animation System Tokens */
+  --ease-voxel: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 140ms var(--ease-voxel);
+  --transition-normal: 220ms var(--ease-reveal);
+  --transition-smooth: 300ms var(--ease-reveal);
+}
+
+/* Base Resets */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.studio-card-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+html {
+  font-family: var(--font-family-sans);
+  background-color: var(--bg-canvas, #FFFFFF);
+  color: var(--text-primary);
+  line-height: var(--line-height-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-color: transparent;
+  font-size: 14px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+p {
+  font-size: 14px;
+  line-height: var(--line-height-body);
+}
+
+/* Accessibility & Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Utility Containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* Section Spacing */
+.section {
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-20);
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-24);
+  }
+}
+
+/* Typographic Utility Classes */
+.text-display {
+  font-size: var(--font-size-display);
+  font-weight: 500;
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.text-h1 {
+  font-size: var(--font-size-h1);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.text-h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.text-h3 {
+  font-size: var(--font-size-h3);
+  font-weight: 500;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.text-body {
+  font-size: 14px;
+  line-height: var(--line-height-body);
+  color: var(--text-secondary);
+}
+
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.text-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-eyebrow);
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.text-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+/* Button & Interactive Components — Tactile Voxel Keycap Style */
+.btn,
+.btn-voxel-primary,
+.btn-voxel-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.625rem 1.25rem; /* px-5 py-2.5 */
+  border-radius: 6px; /* rounded-[6px] */
+  font-size: 14px; /* text-sm */
+  font-weight: 500; /* font-medium */
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn-voxel-compact {
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+}
+
+.btn-primary,
+.btn-voxel-primary {
+  background-color: #1C1C1E;
+  color: #FFFFFF;
+  border: 1px solid #1C1C1E;
+  box-shadow: 0 3px 0 #000000;
+}
+
+.btn-primary:hover,
+.btn-voxel-primary:hover {
+  background-color: #27272A;
+  border-color: #1C1C1E;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #000000;
+}
+
+.btn-primary:active,
+.btn-voxel-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #000000;
+}
+
+.btn-secondary,
+.btn-voxel-secondary {
+  background-color: #FFFFFF;
+  color: #1C1C1E;
+  border: 1px solid #D2CBBF;
+  box-shadow: 0 3px 0 #DDD6C9;
+}
+
+.btn-secondary:hover,
+.btn-voxel-secondary:hover {
+  background-color: #F3F0E8;
+  border-color: #C7C5C0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #D2CBBF;
+}
+
+.btn-secondary:active,
+.btn-voxel-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #D2CBBF;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  border: 1px solid var(--accent);
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--text-primary);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border-strong);
+  transition: all var(--transition-fast);
+}
+
+.btn-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* Subtle Micro-Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect user's motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================================
+   VIEW TRANSITIONS API — UNIFIED 60FPS PAGE-CONTENT TRANSITION
+   ===================================================================== */
+/* Keep the outer shell (rails, sidebar, footer) completely static */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Smoothly transition only the inner page content in all directions */
+@keyframes page-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(page-content) {
+  animation: 160ms cubic-bezier(0.22, 1, 0.36, 1) both page-out;
+}
+
+::view-transition-new(page-content) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both page-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none !important;
+  }
+}
+
+
+/* Subtle decorative divider */
+.editorial-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-subtle);
+  border: none;
+  margin: 0;
+}
+
+/* =====================================================================
+   TAILWIND UTILITY CLASSES / DOT-MATRIX CANVAS BACKGROUND
+   ===================================================================== */
+.fixed {
+  position: fixed !important;
+}
+
+.inset-0 {
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+}
+
+.-z-10 {
+  z-index: -10 !important;
+}
+
+.pointer-events-none {
+  pointer-events: none !important;
+}
+
+.bg-\[\#FAFAFA\] {
+  background-color: #FAFAFA !important;
+}
+
+/* Progressive blur positioning utilities */
+.absolute {
+  position: absolute !important;
+}
+
+.relative {
+  position: relative !important;
+}
+
+.inset-x-0 {
+  left: 0 !important;
+  right: 0 !important;
+}
+
+.inset-y-0 {
+  top: 0 !important;
+  bottom: 0 !important;
+}
+
+.top-0 {
+  top: 0 !important;
+}
+
+.bottom-0 {
+  bottom: 0 !important;
+}
+
+.z-10 {
+  z-index: 10 !important;
+}
+
+/* =====================================================================
+   VOXEL MICRO-ANIMATION SYSTEM (PURE CSS, ZERO BOUNCE)
+   ===================================================================== */
+@keyframes heroVoxelSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes voxelBreathingPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes voxelTooltipPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.blur-reveal-clip {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.blur-reveal-clip-inline {
+  display: inline-flex;
+  overflow: visible;
+  vertical-align: bottom;
+}
+
+.blur-reveal-clip--done {
+  overflow: visible !important;
+}
+
+.blur-reveal-inner {
+  width: 100%;
+  overflow: visible;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.blur-reveal-clip-inline.blur-reveal-inner,
+.blur-reveal-clip-inline>.blur-reveal-inner {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+}
+
+.blur-reveal-inner--done {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Strict Accessibility Guardrail: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================================
+   VIEW TRANSITIONS API — UNIFIED 60FPS PAGE-CONTENT TRANSITION
+   ===================================================================== */
+/* Keep the outer shell (rails, sidebar, footer) completely static */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Smoothly transition only the inner page content in all directions */
+@keyframes page-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(page-content) {
+  animation: 160ms cubic-bezier(0.22, 1, 0.36, 1) both page-out;
+}
+
+::view-transition-new(page-content) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both page-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none !important;
+  }
+}

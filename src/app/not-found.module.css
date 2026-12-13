@@ -1,0 +1,191 @@
+.pageLayout {
+  width: 100%;
+  min-height: calc(100vh - 180px);
+  display: flex;
+  justify-content: center;
+  padding: 0 1.5rem;
+}
+
+.railFrame {
+  position: relative;
+  width: 100%;
+  max-width: 664px;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--border-hairline, #E5E0D5);
+  border-right: 1px solid var(--border-hairline, #E5E0D5);
+  padding: 2.5rem 32px;
+}
+
+.topDivider,
+.bottomDivider {
+  position: relative;
+  width: calc(100% + 64px);
+  margin-left: -32px;
+  margin-right: -32px;
+  height: 0;
+  border-top: 1px solid var(--border-hairline, #E5E0D5);
+}
+
+.voxelMarker {
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background-color: var(--border-strong, #D1D0CA);
+}
+
+.voxelMarkerLeft {
+  left: -3px;
+}
+
+.voxelMarkerRight {
+  right: -3px;
+}
+
+.centerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3.5rem 1rem;
+  gap: 0.85rem;
+}
+
+.planeFloat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  animation: planeFloatY 3s ease-in-out infinite;
+}
+
+@keyframes planeFloatY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planeFloat {
+    animation: none;
+  }
+}
+
+/* Pure-CSS 3D Isometric Voxel Block */
+.isoScene {
+  position: relative;
+  width: 64px;
+  height: 68px;
+  perspective: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+}
+
+.isoCube {
+  width: 34px;
+  height: 34px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-26deg) rotateY(42deg);
+}
+
+.cubeFace {
+  position: absolute;
+  inset: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #1C1C1E;
+  box-sizing: border-box;
+}
+
+.faceFront {
+  background-color: #2D5A3C;
+  transform: translateZ(17px);
+}
+
+.faceBack {
+  background-color: #2D5A3C;
+  transform: rotateY(180deg) translateZ(17px);
+}
+
+.faceRight {
+  background-color: #F5F0E6;
+  transform: rotateY(90deg) translateZ(17px);
+}
+
+.faceLeft {
+  background-color: #6B9B37;
+  transform: rotateY(-90deg) translateZ(17px);
+}
+
+.faceTop {
+  background-color: #6B9B37;
+  transform: rotateX(90deg) translateZ(17px);
+}
+
+.faceBottom {
+  background-color: #1C1C1E;
+  transform: rotateX(-90deg) translateZ(17px);
+}
+
+.isoShadow {
+  width: 34px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(28, 28, 30, 0.12);
+  margin-top: 14px;
+}
+
+.errorCode {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--voxel-forest, #2D5A3C);
+  background-color: var(--voxel-cream, #F5F0E6);
+  border: 1px solid #1C1C1E;
+  box-shadow: 0 2px 0 #1C1C1E;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.oneLiner {
+  font-size: 15px;
+  font-weight: 450;
+  color: var(--ink-primary, #1C1C1E);
+  line-height: 1.55;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.actionRow {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .railFrame {
+    border-left: none;
+    border-right: none;
+    padding: 2rem 0;
+  }
+
+  .topDivider,
+  .bottomDivider {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .voxelMarker {
+    display: none;
+  }
+}

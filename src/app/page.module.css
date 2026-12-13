@@ -1,0 +1,147 @@
+.pageLayout {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 664px) 1fr;
+  align-items: start;
+  padding: 0 1.5rem 0;
+}
+
+.sidebarColumn {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding-right: 48px;
+  padding-left: 2rem;
+  z-index: 20;
+}
+
+/* Structural Frame with Continuous Hairline 1px Vertical Guide Rails */
+.mainColumn {
+  position: relative;
+  z-index: 10;
+  min-width: 0;
+  width: 100%;
+  max-width: 664px;
+  display: flex;
+  flex-direction: column;
+  padding: 150px 32px 2.75rem;
+}
+
+.mainColumn::before {
+  content: '';
+  position: absolute;
+  top: 150px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-left: 1px solid var(--border-hairline, #E6E5E0);
+  border-right: 1px solid var(--border-hairline, #E6E5E0);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (min-width: 640px) {
+  .mainColumn {
+    padding-top: 185px;
+  }
+
+  .mainColumn::before {
+    top: 185px;
+  }
+}
+
+/* Full-Bleed Horizontal Section Divider spanning Rail-to-Rail */
+.railDivider {
+  position: relative;
+  width: calc(100% + 64px);
+  margin-left: -32px;
+  margin-right: -32px;
+  height: 0;
+  border-top: 1px solid var(--border-hairline, #E5E0D5);
+  margin-top: 2.75rem;
+  margin-bottom: 2.75rem;
+}
+
+/* 9px x 9px Architectural + Crosshairs at Rail Intersections */
+.railCrosshair {
+  position: absolute;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
+  color: #D4D4D4;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+}
+
+.railCrosshairLeft {
+  left: -4.5px;
+}
+
+.railCrosshairRight {
+  right: -4.5px;
+}
+
+@media (max-width: 767px) {
+  .railCrosshair {
+    display: none;
+  }
+}
+
+.rightSpacer {
+  pointer-events: none;
+}
+
+@media (max-width: 1040px) {
+  .pageLayout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1.5rem;
+  }
+
+  .sidebarColumn {
+    display: none;
+  }
+
+  .rightSpacer {
+    display: none;
+  }
+
+  .mainColumn {
+    padding-top: 185px;
+  }
+}
+
+/* Hide Outer Vertical Rails Gracefully on Mobile (< 768px) */
+@media (max-width: 767px) {
+  .pageLayout {
+    padding: 0 1.25rem 3rem;
+  }
+
+  .mainColumn {
+    max-width: 600px;
+    padding: 150px 0 2.25rem;
+  }
+
+  .mainColumn::before {
+    display: none;
+  }
+
+  .railDivider {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 2.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .railVoxelMarker {
+    display: none;
+  }
+}

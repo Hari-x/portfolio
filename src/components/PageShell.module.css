@@ -1,0 +1,134 @@
+.wrapper {
+  width: 100%;
+  padding: 0 1.25rem;
+  background-color: #FFFFFF;
+}
+
+.column {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 3rem 0 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .wrapper {
+    padding: 0 1.5rem;
+  }
+
+  .column {
+    max-width: 664px;
+    padding: 4.5rem 32px 2.75rem;
+    border-left: 1px solid rgba(229, 229, 229, 0.6);
+    border-right: 1px solid rgba(229, 229, 229, 0.6);
+  }
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #171717;
+  transition: opacity 0.15s ease;
+}
+
+.profileLink:hover {
+  opacity: 0.75;
+}
+
+.profileAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-surface, #F2F1ED);
+  border: 1px solid var(--border-strong, #D1D0CA);
+  box-shadow: 0 2px 0 var(--border-hairline, #E6E5E0);
+  flex-shrink: 0;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profileName {
+  font-size: 14px;
+  font-weight: 500;
+  color: #171717;
+  letter-spacing: -0.01em;
+}
+
+.backLink {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  color: #737373;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: color 150ms ease;
+}
+
+.backLink:hover {
+  color: #171717;
+}
+
+@media (min-width: 640px) {
+  .backLink {
+    font-size: 12px;
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.voxelSquare {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background-color: #2D5A3C;
+  flex-shrink: 0;
+}
+
+.breadcrumbSegment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.breadcrumbLink {
+  color: #737373;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.breadcrumbLink:hover {
+  color: #171717;
+}
+
+.breadcrumbSeparator {
+  color: #D4D4D4;
+}
+
+.breadcrumbCurrent {
+  color: #171717;
+  font-weight: 500;
+}

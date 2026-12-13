@@ -1,0 +1,203 @@
+/* 01. Editorial Sentence Title & Tight Intro */
+.headerBlock {
+  margin-bottom: 2rem;
+}
+
+.headline {
+  font-size: clamp(1.65rem, 5.5vw, 2.125rem);
+  font-weight: 650;
+  color: #171717;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0 0 1.15rem 0;
+  overflow-wrap: break-word;
+}
+
+.introParagraph {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #525252;
+  margin: 0;
+}
+
+/* 02. Icon-Free Spec Strip */
+.specGrid {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  row-gap: 14px;
+  column-gap: 0;
+  padding: 20px 0;
+  margin: 0;
+  align-items: baseline;
+}
+
+.specLabel {
+  font-family: var(--font-family-sans);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #737373;
+  margin: 0;
+}
+
+.specValue {
+  font-size: 14px;
+  line-height: 1.375;
+  font-weight: 400;
+  color: #171717;
+  margin: 0;
+  min-width: 0;
+}
+
+.specValueNumeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.specTags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+
+.specTagChip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  background-color: #FAFAFA;
+  border: 1px solid rgba(229, 229, 229, 0.8);
+  padding: 2px 8px;
+  font-family: var(--font-family-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: #525252;
+}
+
+.liveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-family-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: #171717;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.liveLink:hover {
+  color: #2D5A3C;
+}
+
+.liveArrow {
+  color: #2D5A3C;
+  flex-shrink: 0;
+  transition: transform 150ms ease;
+}
+
+.liveLink:hover .liveArrow {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* 03. Visual Showcase Gallery */
+.gallerySection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.gallerySplitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .gallerySplitGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.galleryItem {
+  min-width: 0;
+}
+
+.showcaseFrame {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(229, 229, 229, 0.8);
+  background-color: rgba(250, 250, 250, 0.5);
+  padding: 12px;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .showcaseFrame {
+    padding: 16px;
+  }
+}
+
+.showcaseInner {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.showcaseImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.galleryCaption {
+  margin: 10px 0 0 0;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #737373;
+}
+
+/* 04. Footer Bookend: Next Project Link */
+.nextProjectRow {
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nextProjectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  color: #737373;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.nextProjectLink:hover {
+  color: #171717;
+}
+
+.nextProjectArrow {
+  color: #2D5A3C;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.nextProjectLink:hover .nextProjectArrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveLink:hover .liveArrow,
+  .nextProjectLink:hover .nextProjectArrow {
+    transform: none;
+  }
+}

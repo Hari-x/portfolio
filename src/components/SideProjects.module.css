@@ -1,0 +1,507 @@
+.section {
+  position: relative;
+  width: 100%;
+}
+
+.headerRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.headerActionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  color: #737373;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: color 200ms ease;
+}
+
+.headerActionLink:hover {
+  color: #171717;
+}
+
+.headerActionIcon {
+  color: #2D5A3C;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.headerActionLink:hover .headerActionIcon {
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 640px) {
+  .headerActionLink {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerActionLink:hover .headerActionIcon {
+    transform: none;
+  }
+}
+
+.heading {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink-primary, #1C1C1E);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.viewAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary, #57534E);
+  text-decoration: none;
+  transition: color 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1)),
+    transform 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+  white-space: nowrap;
+}
+
+.viewAllLink:hover {
+  color: var(--ink-primary, #1C1C1E);
+  transform: translateX(2px);
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-secondary, #57534E);
+  margin: 0 0 1.75rem 0;
+  max-width: 600px;
+}
+
+/* =========================================================================
+   ASYMMETRIC 12-COLUMN TACTILE BENTO GRID
+   ========================================================================= */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.bentoTile {
+  min-width: 0;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.bentoTile:focus-visible {
+  outline: 2px solid #2D5A3C;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.bentoTile:hover {
+  transform: translateY(-2px);
+}
+
+.bentoSpanWide {
+  grid-column: span 7 / span 7;
+}
+
+.bentoSpanCompact {
+  grid-column: span 5 / span 5;
+}
+
+/* Warm Studio Card Surface with Crisp Hover Border (#1C1C1E) & 0 4px 0 Shadow */
+.tileVisualFrame {
+  width: 100%;
+  height: 235px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background-color: rgba(250, 250, 250, 0.4);
+  border: 1px solid rgba(229, 229, 229, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.bentoTile:hover .tileVisualFrame {
+  border-color: rgba(45, 90, 60, 0.35);
+  background-color: #FFFFFF;
+}
+
+.viewCasePill {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(229, 229, 229, 0.9);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: #171717;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.bentoTile:hover .viewCasePill,
+.bentoTile:focus-visible .viewCasePill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.viewCaseIcon {
+  color: #2D5A3C;
+  flex-shrink: 0;
+}
+
+@media (pointer: coarse) {
+  .tileVisualFrame {
+    cursor: pointer;
+  }
+}
+
+/* =========================================================================
+   LIVE INTERACTIVE VOXEL TILE ("VOXEL COLOR & DEPTH TOY")
+   ========================================================================= */
+.interactiveToyFrame {
+  cursor: default !important;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: radial-gradient(circle at 50% 0%, #F7F5EF 0%, #EFECE3 100%);
+}
+
+.toyHeaderBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toyDot {
+  width: 6px;
+  height: 6px;
+  background-color: #2D5A3C;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.toyTitle {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #1C1C1E;
+}
+
+.voxelMatrixGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  grid-template-rows: repeat(3, 42px);
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin: auto 0;
+}
+
+.voxelToyCell {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  background-color: var(--cell-fill, #FFFFFF);
+  border: 1px solid #1C1C1E;
+  box-shadow: 0 3px 0 #1C1C1E, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 4px 5px;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+}
+
+.voxelToyCell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #1C1C1E, inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.voxelToyCellDepressed,
+.voxelToyCell:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 #1C1C1E, inset 0 1px 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.voxelCellCoord {
+  font-family: var(--font-family-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  opacity: 0.55;
+  color: inherit;
+  pointer-events: none;
+}
+
+.toyCornerBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.toyCornerLabel {
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted, #8C857B);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toyCycleBtn {
+  font-family: var(--font-family-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #F5F0E6;
+  color: #1C1C1E;
+  border: 1px solid #1C1C1E;
+  box-shadow: 0 1px 0 #1C1C1E;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 80ms ease, background-color 120ms ease;
+}
+
+.toyCycleBtn:hover {
+  background-color: #FAF9F6;
+}
+
+.toyCycleBtn:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 640px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bentoSpanWide,
+  .bentoSpanCompact {
+    grid-column: span 1 / span 1;
+  }
+
+  .tileVisualFrame {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .interactiveToyFrame {
+    aspect-ratio: auto;
+    min-height: 225px;
+  }
+}
+
+.posterImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 300ms ease-out;
+}
+
+.bentoTile:hover .posterImageWrapper {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posterImageWrapper,
+  .bentoTile:hover .posterImageWrapper {
+    transform: none;
+    transition: none;
+  }
+
+  .viewCasePill,
+  .bentoTile:hover .viewCasePill {
+    transform: none;
+  }
+}
+
+.posterImage {
+  object-fit: cover;
+  object-position: center center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hover Title + Monospace Tag Bar */
+.tileHoverOverlay {
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 8px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background-color: rgba(250, 249, 246, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #D2CBBF;
+  box-shadow: 0 2px 0 rgba(28, 28, 30, 0.08);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1)),
+    transform 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.bentoTile:hover .tileHoverOverlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tileHoverTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary, #1C1C1E);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tileHoverTag {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--voxel-cream, #F5F0E6);
+  color: var(--voxel-forest, #2D5A3C);
+  border: 1px solid rgba(45, 90, 60, 0.3);
+  flex-shrink: 0;
+}
+
+/* Floating 'View work →' Mouse Pill */
+.cursorPill {
+  position: absolute;
+  pointer-events: none;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 15px;
+  background: rgba(18, 18, 20, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  margin-left: -55px;
+  margin-top: -18px;
+  will-change: transform, opacity;
+}
+
+/* =========================================================================
+   LIGHTBOX IMAGE POPUP
+   ========================================================================= */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 10, 12, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: zoom-out;
+}
+
+.lightboxCloseBtn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background-color: #FAF9F6;
+  border: 1px solid #D2CBBF;
+  box-shadow: 0 3px 0 #DDD6C9;
+  color: #1C1C1E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease, border-color 120ms ease;
+  z-index: 10000;
+}
+
+.lightboxCloseBtn:hover {
+  background-color: #F3F0E8;
+  border-color: #C7C5C0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #D2CBBF;
+}
+
+.lightboxCloseBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #D2CBBF;
+}
+
+.lightboxContent {
+  position: relative;
+  max-width: min(860px, 92vw);
+  max-height: 86vh;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 8px;
+}

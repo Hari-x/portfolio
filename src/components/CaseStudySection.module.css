@@ -1,0 +1,188 @@
+.section {
+  width: 100%;
+  padding: 0 1.5rem;
+}
+
+.innerContainer {
+  position: relative;
+  max-width: 664px;
+  margin: 0 auto;
+  padding: 3rem 32px;
+  border-left: 1px solid var(--border-hairline, #E5E0D5);
+  border-right: 1px solid var(--border-hairline, #E5E0D5);
+  border-bottom: 1px solid var(--border-hairline, #E5E0D5);
+}
+
+.voxelMarkerLeft,
+.voxelMarkerRight {
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background-color: var(--border-strong, #D1D0CA);
+}
+
+.voxelMarkerLeft {
+  left: -3px;
+}
+
+.voxelMarkerRight {
+  right: -3px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 0 1rem;
+  }
+
+  .innerContainer {
+    padding: 2.25rem 20px;
+  }
+}
+
+.sectionGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.headingCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, #737373);
+  margin-bottom: var(--space-2);
+}
+
+.eyebrowSquare {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background-color: var(--border-strong, #D1D0CA);
+  flex-shrink: 0;
+}
+
+.sectionHeading {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.bodyCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+/* Process Flow Step Chain */
+.processChain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .processChain {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+.processNode {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 0 var(--border-hairline, #E5E0D5);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: relative;
+  transition: transform 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1)),
+    border-color 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.processNode:hover {
+  transform: translateY(-2px);
+  border-color: #C7C5C0;
+}
+
+.nodeTitle {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nodeDesc {
+  font-size: var(--font-size-caption);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Outcome Metrics */
+.outcomeMetricsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .outcomeMetricsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.metricCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 0 var(--border-hairline, #E5E0D5);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  transition: transform 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1)),
+    border-color 140ms var(--ease-voxel, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.metricCard:hover {
+  transform: translateY(-2px);
+  border-color: #C7C5C0;
+}
+
+.metricValue {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: var(--space-1);
+}
+
+.metricLabel {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.metricDescription {
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}

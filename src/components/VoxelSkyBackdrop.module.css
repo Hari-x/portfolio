@@ -1,0 +1,52 @@
+.backdrop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+@media (min-width: 640px) {
+  .backdrop {
+    height: 220px;
+  }
+}
+
+.parallaxLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15%;
+  height: 135%;
+  will-change: transform;
+}
+
+.driftLayer {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  top: -15%;
+  height: 135%;
+  will-change: transform;
+}
+
+.skyImage {
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.safetyFade {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 65%,
+    #FFFFFF 100%
+  );
+}
