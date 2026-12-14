@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'next-view-transitions';
 import { usePathname } from 'next/navigation';
-import { IconArrowRight } from '@tabler/icons-react';
+import { IconArrowRight, IconGridDots, IconX } from '@tabler/icons-react';
 import { profileData } from '@/data/profile';
 import { triggerSmartMailto } from '@/lib/voxelToast';
 import VoxelButton from '@/components/ui/VoxelButton';
@@ -85,14 +85,17 @@ export default function Navbar() {
 
         {/* Mobile Toggle Button */}
         <button
+          type="button"
           className={styles.mobileToggle}
           onClick={toggleMenu}
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
         >
-          <span className={`${styles.bar} ${isOpen ? styles.barOpenTop : ''}`} />
-          <span className={`${styles.bar} ${isOpen ? styles.barOpenMiddle : ''}`} />
-          <span className={`${styles.bar} ${isOpen ? styles.barOpenBottom : ''}`} />
+          {isOpen ? (
+            <IconX size={20} stroke={1.75} aria-hidden="true" />
+          ) : (
+            <IconGridDots size={20} stroke={1.75} aria-hidden="true" />
+          )}
         </button>
       </div>
 

@@ -11,6 +11,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import {
+  IconBrandBehance,
   IconBrandInstagram,
   IconBrandLinkedin,
   IconMail,
@@ -159,6 +160,21 @@ export default function Contact() {
             >
               <IconBrandInstagram size={14} stroke={1.8} aria-hidden="true" />
               <span>Instagram</span>
+            </a>
+
+            <span className={styles.socialSep} aria-hidden="true">
+              ·
+            </span>
+
+            <a
+              href={profileData.behance}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialTextLink}
+              onClick={() => playWoodClick()}
+            >
+              <IconBrandBehance size={14} stroke={1.8} aria-hidden="true" />
+              <span>Behance</span>
             </a>
           </div>
 

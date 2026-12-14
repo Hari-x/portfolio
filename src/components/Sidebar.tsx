@@ -12,6 +12,7 @@ import { motion } from 'framer-motion';
 import {
   IconBrandLinkedin,
   IconBrandInstagram,
+  IconBrandBehance,
   IconMail,
   IconCopy,
 } from '@tabler/icons-react';
@@ -330,6 +331,19 @@ export default function Sidebar() {
               title="Instagram"
             >
               <IconBrandInstagram size={18} stroke={1.75} />
+            </a>
+          </Magnetic>
+
+          <Magnetic strength={2.5}>
+            <a
+              href={profileData.behance}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialIcon}
+              aria-label="Behance Profile"
+              title="Behance"
+            >
+              <IconBrandBehance size={18} stroke={1.75} />
             </a>
           </Magnetic>
 

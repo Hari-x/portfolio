@@ -61,7 +61,7 @@ export const profileData: ProfileData = {
     'https://www.linkedin.com/in/harikrishnan-s-712135233?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
   instagram:
     'https://www.instagram.com/___hariii.s?gwpx=dTBodmE2NzRiNnky&utm_source=qr',
-  behance: 'https://behance.net/harikrishnans',
+  behance: 'https://www.behance.net/harikrishnans',
   avatar: '/images/profile-color.jpeg',
   paragraphs: {
     consolidated:
@@ -79,6 +79,11 @@ export const profileData: ProfileData = {
       name: 'Instagram',
       href: 'https://www.instagram.com/___hariii.s?gwpx=dTBodmE2NzRiNnky&utm_source=qr',
       icon: 'instagram'
+    },
+    {
+      name: 'Behance',
+      href: 'https://www.behance.net/harikrishnans',
+      icon: 'behance'
     },
     {
       name: 'Email',
