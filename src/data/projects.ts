@@ -150,8 +150,8 @@ export const projects: Project[] = [
     breadcrumbTitle: 'Secure Track',
     headline: 'Designing a modern web experience for enterprise security solutions.',
     clientName: 'Secure Track',
-    liveUrl: 'https://securetract.ae/',
-    liveLabel: 'securetract.ae',
+    liveUrl: 'https://www.securetrack.ae/',
+    liveLabel: 'securetrack.ae',
     tagline: 'Modern web platform for security and surveillance solutions.',
     intro:
       'Secure Track wanted a website that matched the reliability of their surveillance and security systems. I designed a crisp, dark-themed interface that makes their product offerings easy to scan and guides visitors smoothly toward booking a consultation.',
