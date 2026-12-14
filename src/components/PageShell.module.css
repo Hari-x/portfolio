@@ -20,8 +20,6 @@
   .column {
     max-width: 664px;
     padding: 4.5rem 32px 2.75rem;
-    border-left: 1px solid rgba(229, 229, 229, 0.6);
-    border-right: 1px solid rgba(229, 229, 229, 0.6);
   }
 }
 
